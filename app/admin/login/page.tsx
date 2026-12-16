@@ -22,13 +22,18 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [recoveryLoading, setRecoveryLoading] = useState(false);
+  const [recoveryMessage, setRecoveryMessage] = useState("");
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     setError("");
+    setRecoveryMessage("");
     setLoading(true);
 
     try {
@@ -53,7 +58,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      // Verify that the authenticated user has an active admin profile.
+      // Verify that the user has an active admin or editor profile.
       const { data: profile, error: profileError } = await supabase
         .from("admin_profiles")
         .select("id, full_name, role, is_active")
@@ -82,6 +87,46 @@ export default function AdminLoginPage() {
     } catch {
       setError("Something went wrong. Please try again.");
       setLoading(false);
+    }
+  }
+
+  // Request a password recovery email.
+  async function handlePasswordRecovery() {
+    setError("");
+    setRecoveryMessage("");
+
+    if (!email.trim()) {
+      setError("Enter your email address first.");
+      return;
+    }
+
+    setRecoveryLoading(true);
+
+    try {
+      const siteUrl =
+        process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo: `${siteUrl}/auth/callback`,
+        }
+      );
+
+      if (error) {
+        setError(error.message);
+        return;
+      }
+
+      setRecoveryMessage(
+        "If an account exists for this email, a password recovery link will be sent."
+      );
+    } catch {
+      setError(
+        "Unable to request a password recovery link. Please try again."
+      );
+    } finally {
+      setRecoveryLoading(false);
     }
   }
 
@@ -212,7 +257,7 @@ export default function AdminLoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@example.com"
-                      disabled={loading}
+                      disabled={loading || recoveryLoading}
                       className="h-13 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#1683b7] focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
                     />
                   </div>
@@ -238,7 +283,7 @@ export default function AdminLoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      disabled={loading}
+                      disabled={loading || recoveryLoading}
                       className="h-13 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-12 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#1683b7] focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
                     />
 
@@ -248,7 +293,7 @@ export default function AdminLoginPage() {
                       aria-label={
                         showPassword ? "Hide password" : "Show password"
                       }
-                      disabled={loading}
+                      disabled={loading || recoveryLoading}
                       className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                     >
                       {showPassword ? (
@@ -258,7 +303,31 @@ export default function AdminLoginPage() {
                       )}
                     </button>
                   </div>
+
+                  {/* Forgot password */}
+                  <div className="mt-3 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={handlePasswordRecovery}
+                      disabled={loading || recoveryLoading}
+                      className="text-sm font-medium text-[#1683b7] transition hover:text-[#0b4168] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {recoveryLoading
+                        ? "Sending recovery link..."
+                        : "Forgot password?"}
+                    </button>
+                  </div>
                 </div>
+
+                {/* Recovery success message */}
+                {recoveryMessage && (
+                  <div
+                    role="status"
+                    className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm leading-5 text-green-700"
+                  >
+                    {recoveryMessage}
+                  </div>
+                )}
 
                 {/* Error */}
                 {error && (
@@ -273,7 +342,7 @@ export default function AdminLoginPage() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || recoveryLoading}
                   className="group flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#0b4168] px-5 text-sm font-semibold text-white shadow-lg shadow-blue-900/10 transition hover:bg-[#0d527f] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {loading ? (
@@ -302,13 +371,13 @@ export default function AdminLoginPage() {
 
               {/* Footer */}
               <div className="mt-10 border-t border-slate-100 pt-5 text-center">
-                <p className="text-[11px] text-white/45">
-            © 2026 Champs Swimming Academy. All rights reserved.
-          </p>
+                <p className="text-[11px] text-slate-400">
+                  © 2026 Champs Swimming Academy. All rights reserved.
+                </p>
                 <p className="mt-1 text-[11px] text-slate-400">
                   Secure administration portal
                 </p>
-                     </div>
+              </div>
             </div>
           </section>
         </div>

@@ -131,12 +131,16 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data: invitation, error: invitationError } =
-      await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
-        data: {
-          full_name: fullName,
-        },
-      });
+    const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+const { data: invitation, error: invitationError } =
+  await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
+    redirectTo: `${siteUrl}/auth/callback`,
+    data: {
+      full_name: fullName,
+    },
+  });
 
     if (invitationError || !invitation.user) {
       return NextResponse.json(
