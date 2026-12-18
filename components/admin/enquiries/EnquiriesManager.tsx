@@ -173,31 +173,51 @@ export default function EnquiriesManager() {
     setUpdatingId(null);
   }
 
-  async function deleteEnquiry(id: string) {
-    const confirmed = window.confirm(
-      "Are you sure you want to permanently delete this enquiry? This action cannot be undone."
-    );
+  
+async function deleteEnquiry(id: string) {
+  const confirmed = window.confirm(
+    "Are you sure you want to permanently delete this enquiry? This action cannot be undone."
+  );
 
-    if (!confirmed) return;
+  if (!confirmed) return;
 
-    setDeletingId(id);
-    setError("");
+  setDeletingId(id);
+  setError("");
 
-    const { error } = await supabase
+  try {
+    const { data, error } = await supabase
       .from("enquiries")
       .delete()
-      .eq("id", id);
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
 
     if (error) {
-      setError("Could not delete this enquiry.");
       console.error("Enquiry delete error:", error.message);
-    } else {
-      setEnquiries((prev) => prev.filter((item) => item.id !== id));
-      setSelected((prev) => (prev?.id === id ? null : prev));
+      setError("Could not delete this enquiry. Please try again.");
+      return;
     }
 
+    if (!data) {
+      setError("You don't have permission to delete this enquiry.");
+      return;
+    }
+
+    setEnquiries((prev) =>
+      prev.filter((item) => item.id !== id)
+    );
+
+    setSelected((prev) =>
+      prev?.id === id ? null : prev
+    );
+  } catch (error) {
+    console.error("Unexpected enquiry delete error:", error);
+    setError("An unexpected error occurred while deleting the enquiry.");
+  } finally {
     setDeletingId(null);
   }
+}
+
 
   const statCards = [
     {
