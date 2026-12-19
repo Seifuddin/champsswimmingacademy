@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -47,7 +48,7 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
 
   const supabase = createClient();
 
-  // Only administrators can see the admin management section
+  // Only administrators can see the admin management section.
   const visibleNavigation: NavigationItem[] =
     role === "admin"
       ? [
@@ -109,7 +110,9 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
               }
             />
 
-            <span className="text-[13px] font-medium">{item.label}</span>
+            <span className="text-[13px] font-medium">
+              {item.label}
+            </span>
           </span>
 
           {active && (
@@ -186,7 +189,7 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
         onClick={() => setMobileOpen(true)}
         aria-label="Open admin navigation"
         aria-expanded={mobileOpen}
-        className="fixed left-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#0b2940] shadow-sm transition hover:bg-slate-50 lg:hidden"
+        className="fixed left-4 top-[88px] z-[60] flex h-12 w-12 items-center justify-center rounded-xl bg-[#0b2033] text-white shadow-lg transition hover:bg-[#143d59] lg:hidden"
       >
         <Menu size={20} />
       </button>
@@ -198,7 +201,7 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
 
       {/* Mobile navigation */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-[70] lg:hidden">
           <button
             type="button"
             aria-label="Close navigation overlay"
