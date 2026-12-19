@@ -1,4 +1,5 @@
-import { createClient } from "@/lib/supabase/server";
+
+import { createPublicClient } from "@/lib/supabase/public";
 
 export type CMSBlogPost = {
   id: string;
@@ -15,9 +16,9 @@ export type CMSBlogPost = {
 };
 
 export async function getPublishedPosts(): Promise<CMSBlogPost[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
-    const { data, error } = await supabase
+  const { data, error } = await supabase
     .from("blog_posts")
     .select(
       "id, title, slug, excerpt, content, featured_image, author, status, published_at, created_at, updated_at"
