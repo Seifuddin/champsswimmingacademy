@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/whatsapp/Whatsapp";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://champsswimmingacademy.vercel.app"),
+
   title: {
     default: "Champs Swimming Academy | Nairobi",
     template: "%s | Champs Swimming Academy",
