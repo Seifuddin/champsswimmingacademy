@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   MapPin,
@@ -33,8 +32,8 @@ const contactDetails = [
   {
     icon: Clock3,
     label: "Opening Hours",
-    value: "Add Opening Hours",
-    description: "Contact us to confirm availability.",
+    value: "Mon – Fri: 8 AM – 6 PM",
+    description: "Sat: 8 AM – 5 PM | Sun: 9 AM – 1 PM",
     href: "#contact-form",
   },
 ];
@@ -52,7 +51,7 @@ export default function ContactInformation() {
               <span className="h-0.5 w-7 bg-[#22B8C7]" />
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#087EAB]">
                 Contact Information
-      </span>
+              </span>
             </div>
 
             <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-[#082F49] sm:text-4xl">
