@@ -44,10 +44,11 @@ export default function AdminLoginPage() {
         });
 
       if (authError) {
-        setError("Invalid email or password. Please try again.");
-        setLoading(false);
-        return;
-      }
+  console.error("Supabase login error:", authError);
+  setError(authError.message);
+  setLoading(false);
+  return;
+}
 
       const user = authData.user;
 

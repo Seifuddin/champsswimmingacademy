@@ -5,6 +5,8 @@ import BlogListing from "@/components/blog/BlogListing";
 import { blogArticles, type BlogArticle } from "@/lib/blog";
 import { getPublishedPosts } from "@/lib/blog/getPublishedPosts";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Swimming Blog | Tips, Training & Water Safety",
   description:
