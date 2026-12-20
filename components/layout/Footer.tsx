@@ -1,8 +1,7 @@
-
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowUpRight,
-  Waves,
   MapPin,
 } from "lucide-react";
 
@@ -14,6 +13,7 @@ const footerLinks = [
       { name: "About Us", href: "/about" },
       { name: "Gallery", href: "/gallery" },
       { name: "Blog", href: "/blog" },
+      { name: "Services", href: "/services" },
     ],
   },
   {
@@ -50,8 +50,14 @@ export default function Footer() {
           {/* Brand  */}
           <div className="max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#087EAB] text-white">
-                <Waves size={22} strokeWidth={1.8} />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#087EAB] text-white overflow-hidden">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="Champs Swimming Academy Logo"
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-contain"
+                />
               </div>
 
               <div className="leading-tight">

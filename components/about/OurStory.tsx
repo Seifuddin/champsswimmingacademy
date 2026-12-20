@@ -12,7 +12,7 @@ export default function OurStory() {
           {/* IMAGE */}
           <div className="relative h-[230px] overflow-hidden sm:h-[300px] lg:h-[340px]">
             <Image
-              src="/images/hero.jpg"
+              src="/images/story.jpeg"
               alt="Swimming at Champs Swimming Academy"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

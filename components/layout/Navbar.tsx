@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Menu,
   X,
@@ -76,8 +76,15 @@ export default function Navbar() {
             setProgrammesOpen(false);
           }}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#082F49] text-white">
-            <span className="text-xl font-black">C</span>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#082F49] text-white overflow-hidden">
+            <Image
+              src="/images/logo.jpg"
+              alt="Champs Swimming Academy Logo"
+              width={40}
+              height={40}
+              className="h-full w-full object-contain"
+              priority
+            />
           </div>
 
           <div className="leading-tight">
@@ -99,8 +106,8 @@ export default function Navbar() {
                 className="group relative"
               >
                 {/* Programs trigger */}
-                <Link
-                  href={item.href}
+                <button
+                  type="button"
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600 transition-colors hover:text-[#087EAB]"
                 >
                   {item.name}
@@ -108,7 +115,7 @@ export default function Navbar() {
                     size={14}
                     className="transition-transform duration-300 group-hover:rotate-180"
                   />
-                </Link>
+                </button>
 
                 {/* Dropdown */}
                 <div className="invisible absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -148,16 +155,6 @@ export default function Navbar() {
                       ))}
                     </div>
 
-                    {/* View all */}
-                    <div className="border-t border-slate-100 px-2 pt-2">
-                      <Link
-                        href="/programmes"
-                        className="flex items-center justify-between rounded-lg px-3 py-3 text-xs font-bold text-[#087EAB] transition-colors hover:bg-[#F2FAFC]"
-                      >
-                        View All Programmes
-                        <ArrowUpRight size={15} />
-                      </Link>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -213,13 +210,9 @@ export default function Navbar() {
 
                   {/* Programs toggle */}
                   <div className="flex items-center justify-between">
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="py-3.5 text-sm font-semibold text-[#082F49] transition-colors hover:text-[#087EAB]"
-                    >
+                    <span className="py-3.5 text-sm font-semibold text-[#082F49]">
                       {item.name}
-                    </Link>
+                    </span>
 
                     <button
                       type="button"

@@ -14,7 +14,7 @@ export default function AboutIntroduction() {
           <div className="relative">
             <div className="group relative h-[260px] overflow-hidden rounded-xl sm:h-[320px] lg:h-[350px]">
               <Image
-                src="/images/hero.jpg"
+                src="/images/blckwhite.jpg"
                 alt="Swimming lesson at Champs Swimming Academy"
                 fill
                 priority

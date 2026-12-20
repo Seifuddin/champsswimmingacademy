@@ -67,7 +67,7 @@ export default function EnrolmentCTA() {
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
               <Image
-                src="/images/programmes/butterfly.avif"
+                src="/images/sessions.jpeg"
                 alt="Swimming lesson at Champs Swimming Academy"
                 fill
                 className="object-cover transition-transform duration-700 hover:scale-105"
