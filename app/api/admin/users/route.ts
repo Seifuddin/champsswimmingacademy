@@ -136,7 +136,7 @@ export async function POST(request: Request) {
 
 const { data: invitation, error: invitationError } =
   await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: `${siteUrl}/auth/callback`,
+    redirectTo: `${siteUrl}/auth/confirm`,
     data: {
       full_name: fullName,
     },
